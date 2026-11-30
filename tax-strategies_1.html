@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy by strategy — Tax planning guides for our clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7FB; --surface:#FFFFFF; --ink:#1B2433; --muted:#5B6578; --line:#E2E7F0;
+    --accent:#2F6BD8; --accent-soft:#E7EFFC; --brand:#1E3A8A;
+    --blue:#2F6BD8; --green:#1E8E4F; --amber:#C9730E; --teal:#11877F;
+    --shadow:0 1px 2px rgba(20,30,50,.05),0 8px 24px rgba(20,30,50,.06);
+    --radius:18px; --fs:15px; --ls:normal;
+  }
+  html.dark{
+    --bg:#0F1522; --surface:#172033; --ink:#E8EDF6; --muted:#9AA6BC; --line:#28344B;
+    --accent:#6C9EF5; --accent-soft:#1D2C4A; --brand:#6C9EF5;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+  html.big{ --fs:18px; --ls:.02em; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.55 "Instrument Sans","Segoe UI",system-ui,sans-serif;letter-spacing:var(--ls);transition:background .25s,color .25s}
+  a{color:inherit}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px}
+  .skip:focus{left:8px;z-index:10}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+
+  /* Top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:1.75em;letter-spacing:-.02em}
+  .brand .logo{width:50px;height:50px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+  .brand .logo svg{width:28px;height:28px}
+  .brand b{color:var(--accent);font-weight:700}
+  .tbtns{display:flex;gap:10px;flex-wrap:wrap}
+  .theme{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 1.1em "Instrument Sans",sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;transition:border-color .2s,transform .1s}
+  .theme:hover{border-color:var(--accent)}
+  .theme:active{transform:scale(.97)}
+  .theme[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+  .theme svg{width:18px;height:18px}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 56px}
+  h1{font-size:clamp(2.4rem,4.6vw,3.7rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;font-weight:700}
+  h1 em{font-style:normal;color:var(--accent);display:block}
+  .lede{font-size:1.4em;color:var(--muted);max-width:620px;margin:0 0 28px}
+  .search{position:relative;max-width:620px}
+  .search input{width:100%;padding:18px 20px 18px 50px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.2em;box-shadow:var(--shadow);outline:none}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+
+  /* Demo card */
+  .demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .demo-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+  .pill{font-size:.85em;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px}
+  .fx{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:.9em;color:var(--muted);min-height:42px}
+  .fx b{font-family:"Instrument Sans";font-style:italic;color:var(--muted);font-weight:600}
+  table.sheet{width:100%;border-collapse:collapse;font-size:1em}
+  .sheet th,.sheet td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left}
+  .sheet th{font-weight:500;color:var(--muted);text-align:center;background:color-mix(in srgb,var(--bg) 60%,var(--surface));font-size:.9em}
+  .sheet td.n{width:42px;text-align:center;color:var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--surface));font-size:.9em}
+  .sheet td.v{text-align:right;font-family:"JetBrains Mono",monospace;border-left:1px solid var(--line)}
+  .sheet tr.tot td{font-weight:700}
+  .sheet td.cell{outline:2px solid transparent;outline-offset:-3px;transition:outline-color .2s}
+  .sheet td.cell.sel{outline:2px dashed var(--accent)}
+  .sheet td.cell.edit{outline:2px solid var(--accent)}
+  .sheet td.cell.done{background:var(--accent-soft);color:var(--accent)}
+  .caret{display:inline-block;width:1px;height:1em;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .guide{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
+  .avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+  .avatar svg{width:28px;height:28px}
+  .guide p{margin:0;font-size:1em}
+  .guide small{display:block;color:var(--muted);font-size:.82em;margin-top:4px}
+
+  /* Section labels & category cards */
+  .label{font-size:1.15em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:56px}
+  .cat{display:flex;gap:22px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;cursor:pointer;color:inherit;font:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .cat:hover,.cat[aria-pressed="true"]{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--c)}
+  .cat .ic{flex:none;width:86px;height:86px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+  .cat .ic svg{width:42px;height:42px}
+  .cat h3{margin:0 0 6px;font-size:2.2em;letter-spacing:-.02em;line-height:1.1}
+  .cat p{margin:0 0 12px;font-size:1.3em;color:var(--ink);opacity:.85;line-height:1.45}
+  .cat .meta{font-size:1.15em;color:var(--muted)}
+
+  /* Strategy list */
+  .list-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .clear{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+  .strats{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:56px}
+  details.s{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:16px 18px}
+  details.s summary{cursor:pointer;list-style:none;font-weight:600;font-size:1.1em;display:flex;justify-content:space-between;gap:10px}
+  details.s summary::-webkit-details-marker{display:none}
+  details.s summary:after{content:"+";color:var(--muted);font-weight:400;font-size:1.3em;line-height:1}
+  details.s[open] summary:after{content:"–"}
+  .s .one{color:var(--muted);margin:6px 0 0}
+  .s .body{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .s .body p{margin:0 0 8px}
+  .s .warn{background:color-mix(in srgb,#E8A23A 14%,transparent);border-radius:10px;padding:8px 12px;font-size:.95em}
+  .s .cite{font-family:"JetBrains Mono",monospace;font-size:.82em;color:var(--muted)}
+  .empty{color:var(--muted);grid-column:1/-1}
+
+  /* Resources panel */
+  .panel{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  .panel .kicker{font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-size:1.1em;margin:0 0 10px}
+  .panel h2{font-size:2.4em;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  .panel .sub{font-size:1.25em;color:var(--muted);margin:0 0 22px}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}
+  html.dark .cta{color:#0F1522}
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none;transition:transform .15s}
+  .doc:hover{transform:translateY(-2px)}
+  .doc svg{flex:none;width:30px;height:30px;color:var(--accent)}
+  .doc span{font-weight:600;line-height:1.3}
+  .doc small{display:block;color:var(--muted);font-weight:400}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px;color:var(--muted);font-size:.9em}
+  footer p{margin:0 0 10px;max-width:900px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:500;transition:transform .25s}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:900px){
+    .hero,.panel{grid-template-columns:1fr}
+    .cats{grid-template-columns:1fr}
+    .theme .t{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Strategy by strategy — home">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg>
+      </span>
+      <span>Strategy by <b>strategy</b></span>
+    </a>
+    <div class="tbtns">
+      <button class="theme" id="share" type="button" aria-label="Share this page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Share</span>
+      </button>
+      <button class="theme" id="big" type="button" aria-pressed="false" title="Larger, more spaced-out text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19l5-14 5 14M5 14h6M15 19l3-8 3 8M16 16.5h4"/></svg><span class="t">Enlarged text</span>
+      </button>
+      <button class="theme" id="dark" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span class="t">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <span id="content" tabindex="-1"></span>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Your taxes,<em>strategy by strategy.</em></h1>
+        <p class="lede">Plain-English guides to the tax strategies we use with clients: see how each one works, who it fits, and what it takes to do it right. Business owners, families, retirement and real estate.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="skip">Search strategies</span>
+          <input id="q" type="search" placeholder="Search: Augusta rule, S corp election, backdoor Roth…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="demo" aria-label="Animated example: the Augusta rule">
+        <div class="demo-head"><span class="dots"><i></i><i></i><i></i></span><span class="pill">Example</span></div>
+        <div class="fx"><b>fx</b><span id="fxText"></span></div>
+        <table class="sheet">
+          <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td><strong>Augusta rule</strong></td><td class="v" style="font-family:inherit;color:var(--muted)">Amount</td></tr>
+            <tr><td class="n">2</td><td>Days home rented to business</td><td class="v cell" id="c2"></td></tr>
+            <tr><td class="n">3</td><td>Fair rental rate per day</td><td class="v cell" id="c3"></td></tr>
+            <tr><td class="n">4</td><td>Owner's taxable rental income</td><td class="v cell" id="c4"></td></tr>
+            <tr class="tot"><td class="n">5</td><td>Business deduction</td><td class="v cell" id="c5"></td></tr>
+          </tbody>
+        </table>
+        <div class="guide">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="6" fill="var(--accent)"/><path d="M5 30c1-7 6-10 11-10s10 3 11 10" fill="var(--accent)"/></svg></span>
+          <p id="guideText"><strong>Your advisor</strong> · Rent your home to your business for 14 days or fewer a year: the business deducts the rent, and you don't report it as income.<small>Example figures. Requires a documented fair-market rate and a real business purpose. IRC §280A(g).</small></p>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="label">Choose your situation</h2>
+    <div class="cats" id="cats"></div>
+
+    <div class="list-head">
+      <h2 class="label" id="listTitle">All strategies</h2>
+      <button class="clear" id="clear" type="button" hidden>Show all</button>
+    </div>
+    <div class="strats" id="strats" aria-live="polite"></div>
+
+    <section class="panel" aria-labelledby="resH">
+      <div>
+        <p class="kicker">For our clients, at no extra charge</p>
+        <h2 id="resH">Checklists &amp; templates</h2>
+        <p class="sub">The documents that make these strategies hold up: logs, agreements and year-end checklists. Ask us for the current version.</p>
+        <a class="cta" href="[BOOKING-LINK]">Book a planning meeting →</a>
+      </div>
+      <div class="docs">
+        <a class="doc" href="[LINK]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Year-end planning checklist<small>Individuals &amp; businesses</small></span></a>
+        <a class="doc" href="[LINK]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Accountable plan template<small>Board resolution &amp; policy</small></span></a>
+        <a class="doc" href="[LINK]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Augusta rule packet<small>Rental agreement, minutes, rate support</small></span></a>
+        <a class="doc" href="[LINK]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Mileage &amp; expense log<small>Excel template</small></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>[Firm Name]</strong> · [City, State] · [Phone] · [Website]</p>
+    <p>The information on this site is general and educational. It is not tax, legal or investment advice for your situation, and reading it does not create a client relationship. Tax law changes often, and every strategy here has eligibility rules, documentation requirements and risks. Talk with your advisor before acting. [Add your firm's standard Circular 230 / disclaimer language here.]</p>
+    <p>Please don't send Social Security numbers, account numbers or tax documents by email or through this site. Use our secure client portal: [PORTAL-LINK].</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ICONS = {
+  biz:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>',
+  fam:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c.5-4 3-6 5.5-6s5 2 5.5 6M14 20c.3-3 1.6-4.6 3-4.6s3 1.6 3.5 4.6"/></svg>',
+  ret:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M6 12a6 6 0 1012 0 6 6 0 00-12 0z"/><path d="M14 10.2c-.4-.7-1.1-1-2-1-1.2 0-2 .6-2 1.5 0 2.2 4 1.2 4 3.3 0 .9-.9 1.6-2 1.6-.9 0-1.7-.4-2-1.1"/></svg>',
+  re:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>'
+};
+const CATS = [
+  {id:'biz', name:'Business owners', c:'var(--blue)', desc:'Entity choice, owner pay, deductions: keep more of what the business earns.', extra:'1 planning checklist'},
+  {id:'fam', name:'Individuals & families', c:'var(--green)', desc:'Charitable giving, education savings, health accounts and investments.', extra:'1 year-end checklist'},
+  {id:'ret', name:'Retirement', c:'var(--amber)', desc:'Bigger contributions, Roth moves and plan design for owners and employees.', extra:'1 contribution guide'},
+  {id:'re',  name:'Real estate', c:'var(--teal)', desc:'Depreciation, rentals, exchanges and selling your home.', extra:'1 investor checklist'}
+];
+// [REVIEW] Strategy content is a starting draft: confirm each item against current law before publishing.
+const S = [
+  ['biz','S corporation election','Pay yourself a reasonable salary and take the rest as distributions, which aren\'t subject to self-employment tax.','Salary must be reasonable for your role; too low is a top IRS audit issue. Adds payroll and a separate return.','IRC §1362; Rev. Rul. 74-44'],
+  ['biz','Accountable plan','The business reimburses you for home office, mileage and phone use, deductible to the business and tax-free to you.','Needs a written plan, timely substantiation and return of excess advances.','Treas. Reg. §1.62-2'],
+  ['biz','Augusta rule','Rent your home to your business for up to 14 days a year for real meetings; you don\'t report the rent as income.','Use a market rate you can support, and keep agendas, minutes and invoices.','IRC §280A(g)'],
+  ['biz','Hiring your children','Pay your kids reasonable wages for real work; the business deducts it and much of it can fall under the child\'s standard deduction.','Work must be real and age-appropriate, with timesheets. FICA exemption applies only to sole props and partnerships owned by the parents.','IRC §3121(b)(3)(A)'],
+  ['biz','Equipment expensing','Deduct the cost of qualifying equipment and vehicles in the year placed in service instead of over many years.','Watch recapture on a later sale, and vehicle limits. Front-loading may waste deductions in a low-income year.','IRC §179; §168(k)'],
+  ['biz','Qualified business income deduction','Eligible pass-through owners may deduct up to 20% of qualified business income.','Wage, property and service-business limits apply at higher incomes; salary vs. distribution choices interact with it.','IRC §199A'],
+  ['fam','Charitable bunching & donor-advised funds','Group several years of giving into one year to itemize, then grant from a DAF over time.','Gifts to a DAF are irrevocable; get the acknowledgment letter before filing.','IRC §170'],
+  ['fam','Donating appreciated stock','Give long-held stock instead of cash: deduct its full value and never pay tax on the gain.','Must be held more than one year; AGI limits are lower than for cash gifts.','IRC §170(e)'],
+  ['fam','Qualified charitable distribution','Age 70½ or older? Give directly from your IRA to charity; it counts toward your RMD and stays out of income.','Must go straight from the IRA to the charity; DAFs don\'t qualify.','IRC §408(d)(8)'],
+  ['fam','529 education savings','Investments grow tax-free when used for qualified education costs. Unused funds may roll to the beneficiary\'s Roth IRA, within limits.','Texas has no state income tax deduction for contributions. Roth rollovers have a lifetime cap and a 15-year account rule.','IRC §529'],
+  ['fam','Health savings account','Deductible going in, tax-free growth, tax-free out for medical costs.','Only with an HSA-eligible high-deductible plan; keep receipts.','IRC §223'],
+  ['fam','Tax-loss harvesting','Sell investments at a loss to offset gains, plus up to $3,000 of ordinary income a year.','Buying the same or substantially identical security within 30 days disallows the loss.','IRC §1211; §1091'],
+  ['ret','Solo 401(k)','Self-employed with no employees? Contribute as both employee and employer for a much larger deduction than an IRA.','Must be set up by required deadlines; Form 5500-EZ once assets pass the filing threshold.','IRC §401(k); §415'],
+  ['ret','Cash balance plan','A defined benefit plan that can allow very large deductible contributions for high-earning owners.','Requires an actuary, ongoing funding commitments, and often employee contributions.','IRC §401(a); §412'],
+  ['ret','Backdoor Roth IRA','Over the income limit for Roth? Make a non-deductible IRA contribution, then convert it.','The pro-rata rule taxes the conversion if you hold other pre-tax IRA money. Report on Form 8606.','IRC §408A; §408(d)(2)'],
+  ['ret','Roth conversions in low-income years','Convert pre-tax money to Roth in a year when your bracket is low to pay less tax overall.','Conversions can\'t be undone and can raise Medicare premiums (IRMAA).','IRC §408A(d)(3)'],
+  ['re','Cost segregation','An engineering study speeds up depreciation by breaking a building into shorter-life parts.','Benefit depends on your passive-activity status; plan for recapture on sale.','IRC §168; IRS Cost Seg. ATG'],
+  ['re','Short-term rental strategy','When the average guest stay is 7 days or less and you materially participate, losses may offset other income.','Hour logs are essential; the IRS regularly challenges material participation.','Treas. Reg. §1.469-1T(e)(3)(ii)(A)'],
+  ['re','Real estate professional status','Qualifying professionals can treat rental losses as non-passive.','750+ hours a year and more than half of your working time in real property trades. Needs contemporaneous logs.','IRC §469(c)(7)'],
+  ['re','1031 like-kind exchange','Defer gain by reinvesting sale proceeds into other investment real estate.','Strict 45- and 180-day deadlines; a qualified intermediary must hold the funds.','IRC §1031'],
+  ['re','Home sale exclusion','Exclude up to $250,000 of gain ($500,000 married filing jointly) on selling your main home.','Ownership and use tests (2 of the last 5 years); limits for prior rental or office use.','IRC §121']
+];
+const catOf = id => CATS.find(c=>c.id===id);
+let activeCat = null;
+
+// Category cards
+const catsEl = document.getElementById('cats');
+CATS.forEach(c=>{
+  const n = S.filter(s=>s[0]===c.id).length;
+  const b = document.createElement('button');
+  b.className='cat'; b.type='button'; b.style.setProperty('--c',c.c); b.setAttribute('aria-pressed','false');
+  b.innerHTML = `<span class="ic">${ICONS[c.id]}</span><span><h3>${c.name}</h3><p>${c.desc}</p><span class="meta">${n} strategies · ${c.extra}</span></span>`;
+  b.onclick = ()=>{ activeCat = activeCat===c.id?null:c.id; render(); document.getElementById('listTitle').scrollIntoView({behavior:'smooth',block:'start'}); };
+  b.dataset.id=c.id; catsEl.appendChild(b);
+});
+
+// Strategy list
+const q = document.getElementById('q');
+function render(){
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===activeCat));
+  const list = S.filter(s=>(!activeCat||s[0]===activeCat) && (!term || s.join(' ').toLowerCase().includes(term)));
+  document.getElementById('listTitle').textContent = activeCat ? catOf(activeCat).name : (term ? 'Search results' : 'All strategies');
+  document.getElementById('clear').hidden = !(activeCat||term);
+  document.getElementById('strats').innerHTML = list.length ? list.map(s=>`
+    <details class="s" style="--c:${catOf(s[0]).c}">
+      <summary>${s[1]}</summary>
+      <p class="one">${s[2]}</p>
+      <div class="body"><p class="warn"><strong>Watch out:</strong> ${s[3]}</p><p class="cite">${s[4]}</p></div>
+    </details>`).join('') : `<p class="empty">No strategies match “${q.value}”. Try another word, or ask your advisor.</p>`;
+}
+q.addEventListener('input', ()=>{ render(); });
+q.addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('listTitle').scrollIntoView({behavior:'smooth'}); });
+document.getElementById('clear').onclick = ()=>{ activeCat=null; q.value=''; render(); };
+render();
+
+// Top bar buttons
+const root = document.documentElement, toast = document.getElementById('toast');
+function say(t){ toast.textContent=t; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),1800); }
+function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function toggle(btn, cls, key){
+  const on = root.classList.toggle(cls); btn.setAttribute('aria-pressed', on); store(key, on?'1':'0');
+  if(cls==='dark') btn.setAttribute('aria-label', on?'Switch to light mode':'Switch to dark mode');
+}
+const bigBtn=document.getElementById('big'), darkBtn=document.getElementById('dark');
+if(load('big')==='1'){ root.classList.add('big'); bigBtn.setAttribute('aria-pressed','true'); }
+if(load('dark')==='1' || (load('dark')===null && matchMedia('(prefers-color-scheme: dark)').matches)){ root.classList.add('dark'); darkBtn.setAttribute('aria-pressed','true'); }
+bigBtn.onclick=()=>toggle(bigBtn,'big','big');
+darkBtn.onclick=()=>toggle(darkBtn,'dark','dark');
+document.getElementById('share').onclick = async ()=>{
+  const data={title:document.title,url:location.href};
+  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(location.href); say('Link copied'); }
+  catch(e){ say('Copy the address bar to share'); }
+};
+
+// Demo animation
+const fx=document.getElementById('fxText');
+const cells={c2:document.getElementById('c2'),c3:document.getElementById('c3'),c4:document.getElementById('c4'),c5:document.getElementById('c5')};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeInto(el, text, shown){
+  el.classList.add('edit');
+  for(let i=1;i<=text.length;i++){ el.innerHTML=text.slice(0,i)+'<span class="caret"></span>'; fx.textContent=text.slice(0,i); await wait(70); }
+  await wait(350); el.classList.remove('edit'); el.textContent=shown??text;
+}
+async function loop(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ cells.c2.textContent='12'; cells.c3.textContent='$1,500'; cells.c4.textContent='$0'; cells.c5.textContent='$18,000'; cells.c5.classList.add('done'); fx.textContent='=B2*B3'; return; }
+  while(true){
+    Object.values(cells).forEach(c=>{c.textContent='';c.className='v cell';}); fx.textContent='';
+    await wait(600);
+    await typeInto(cells.c2,'12');
+    await typeInto(cells.c3,'1500','$1,500');
+    await typeInto(cells.c4,'0','$0');
+    cells.c2.classList.add('sel'); cells.c3.classList.add('sel');
+    await typeInto(cells.c5,'=B2*B3','$18,000');
+    cells.c2.classList.remove('sel'); cells.c3.classList.remove('sel');
+    cells.c5.classList.add('done');
+    await wait(4200);
+  }
+}
+loop();
+</script>
+</body>
+</html>
